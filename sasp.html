@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SASP – Student & Administration Service Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- You can move this CSS into style.css later -->
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-soft: #0f172a;
+      --bg-softer: #020617;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.15);
+      --accent-strong: #6366f1;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --card-bg: rgba(15, 23, 42, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --radius-lg: 1.25rem;
+      --radius-full: 999px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.75);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 45%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* NAVBAR */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #4f46e5, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-link {
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.15s ease-out;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.4);
+      background-color: rgba(15, 23, 42, 0.7);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent-strong);
+      color: var(--text);
+      background-color: rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #0ea5e9);
+      border: none;
+      color: white;
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(59, 130, 246, 0.65);
+    }
+
+    .badge-pill {
+      background: rgba(56, 189, 248, 0.18);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3vw + 1rem, 2.9rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-top: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(135deg, #6366f1, #22d3ee);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    /* Hero right / visual */
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 60%),
+                  radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.12), transparent 55%),
+                  var(--card-bg);
+      border-radius: 1.5rem;
+      padding: 1.25rem 1.25rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .status-pill {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.16);
+      color: #bbf7d0;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mini-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .timeline {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.4);
+      font-size: 0.75rem;
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-card-badge {
+      position: absolute;
+      top: 0.9rem;
+      right: 1rem;
+      font-size: 0.7rem;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    /* SECTION BLOCKS */
+    .section {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 26rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .info-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .info-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .pill-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .flow-step {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 0.9rem;
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .flow-step strong {
+      color: var(--text);
+      display: inline-block;
+      margin-bottom: 0.35rem;
+    }
+
+    .quote-block {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.25), rgba(15, 23, 42, 0.95));
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      font-size: 0.85rem;
+    }
+
+    .quote-block p {
+      margin-bottom: 0.35rem;
+    }
+
+    .quote-author {
+      font-size: 0.75rem;
+      color: #c7d2fe;
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid rgba(31, 41, 55, 0.9);
+      margin-top: auto;
+      padding: 0.9rem 1rem 1.4rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        display: none; /* keep it simple for now */
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-left">
+      <div class="logo-circle">S</div>
+      <div class="brand-text">
+        <div class="brand-title">SASP</div>
+        <div class="brand-sub">Student & Administration Service Portal</div>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#for-students" class="nav-link">For Students</a>
+      <a href="#for-admin" class="nav-link">For Administration</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#flow" class="nav-link">How it works</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="alert('Student login page – link later')">
+        Student Login
+      </button>
+      <button class="btn btn-primary" onclick="alert('Admin login page – link later')">
+        Admin Portal
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="badge-pill">
+        <span>Phase 2 Upgrade</span>
+        <span>Connected Campus Experience</span>
+      </div>
+
+      <h1 class="hero-title">
+        From simple enrolment<br>
+        to a <span class="highlight">complete student–admin hub.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        SASP transforms the old SORS enrolment page into a central service portal –
+        registrations, absence and extension forms, special consideration, unit info,
+        announcements and more – all in one place for students and administration.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="scrollToSection('for-students')">
+          Explore student experience
+        </button>
+        <button class="btn btn-ghost" onclick="scrollToSection('for-admin')">
+          View admin controls
+        </button>
+      </div>
+
+      <p class="hero-hint">
+        Part 1: front-end experience • Part 2: admin backend with live data & updates.
+      </p>
+
+      <div class="hero-meta">
+        <span><strong>6+</strong> self-service request forms</span>
+        <span><strong>1 unified</strong> dashboard for students & admin</span>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <div class="hero-card-badge">SASP snapshot</div>
+      <div class="hero-card-header">
+        <div>
+          <div class="hero-card-title">Today at a glance</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);">
+            Student & admin activity (demo view)
+          </div>
+        </div>
+        <span class="status-pill">Online • 24/7 access</span>
+      </div>
+
+      <div class="mini-tags">
+        <span class="mini-tag">Absence & extensions</span>
+        <span class="mini-tag">Special consideration</span>
+        <span class="mini-tag">Unit enrolment</span>
+        <span class="mini-tag">Announcements</span>
+      </div>
+
+      <div class="pill-row">
+        <span>Pending student requests</span>
+        <strong>7</strong>
+      </div>
+      <div class="pill-row">
+        <span>Forms submitted this week</span>
+        <strong>32</strong>
+      </div>
+      <div class="pill-row">
+        <span>Units with updated outlines</span>
+        <strong>4</strong>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span>08:45 • Absence form</span>
+          <span>Under review</span>
+        </div>
+        <div class="timeline-item">
+          <span>10:10 • Extension request</span>
+          <span>Approved</span>
+        </div>
+        <div class="timeline-item">
+          <span>11:30 • New announcement</span>
+          <span>Campus admin</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- FOR STUDENTS -->
+  <section class="section" id="for-students">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">For students</h2>
+        <p class="section-subtitle">
+          A single place to handle enrolment, forms and key information – without running
+          around between emails, PDFs and separate systems.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="info-card">
+        <div class="pill-label">
+          <span class="pill-dot"></span>
+          Self-service requests
+        </div>
+        <h3>All major forms in one hub</h3>
+        <p>
+          Submit absence notifications, special consideration, assessment extension,
+          unit addition/withdrawal, complaints and ID card requests from one portal.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="pill-label">
+          <span class="pill-dot" style="background:#22d3ee;"></span>
+          Personalised dashboard
+        </div>
+        <h3>Today’s schedule & status</h3>
+        <p>
+          View today’s classes (demo data), see pending requests, and track outcomes in
+          real time as admin reviews your forms.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="pill-label">
+          <span class="pill-dot" style="background:#f97316;"></span>
+          Unit information
+        </div>
+        <h3>Unit outlines at your fingertips</h3>
+        <p>
+          Browse your enrolled units and open unit outlines straight from SASP –
+          no more chasing separate documents or links.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOR ADMIN -->
+  <section class="section" id="for-admin">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">For administration</h2>
+        <p class="section-subtitle">
+          The admin view becomes a lightweight control centre: review and update
+          requests, post announcements, manage units and see activity trends.
+        </p>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="info-card">
+        <div class="pill-label">
+          <span class="pill-dot" style="background:#22c55e;"></span>
+          Review & decisions
+        </div>
+        <h3>Approve or reject in a few clicks</h3>
+        <p>
+          Admins can see all incoming student forms in one table, filter by type or status,
+          and apply decisions with comments – ready to be shown to students.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="pill-label">
+          <span class="pill-dot" style="background:#eab308;"></span>
+          Content & unit control
+        </div>
+        <h3>Manage units and announcements</h3>
+        <p>
+          Add or update units, link outlines and broadcast announcements to cohorts.
+          In the full backend, this replaces manual HTML edits.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="pill-label">
+          <span class="pill-dot" style="background:#f97316;"></span>
+          Analytics (Phase 3)
+        </div>
+        <h3>Light reporting & trends</h3>
+        <p>
+          Track high-volume request types, peak weeks and units with heavy activity
+          to support planning and policy decisions.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FEATURES / FLOW -->
+  <section class="section" id="features">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Key features in this capstone build</h2>
+        <p class="section-subtitle">
+          The current version focuses on a strong front-end experience and a clear path
+          to database-driven admin tools in the next stage.
+        </p>
+      </div>
+    </div>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <strong>Phase 1 – SORS → SASP redesign</strong>
+        <p>
+          Transform the simple registration page into a brand-aligned SASP interface
+          with navigation, dashboards and multiple service entry points.
+        </p>
+      </div>
+      <div class="flow-step">
+        <strong>Phase 2 – Forms & dashboards</strong>
+        <p>
+          Implement student and admin dashboards, form layouts and status views
+          (front-end), ready to connect to an online SQL database.
+        </p>
+      </div>
+      <div class="flow-step">
+        <strong>Phase 3 – Admin content backend</strong>
+        <p>
+          Build an admin “backend” that allows editing of units, announcements and
+          request decisions without touching raw HTML – using an online database and API.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="quote-block">
+      <p>
+        “The vision for SASP is simple: one portal where students always know where to go,
+        and admins always know where things are.”
+      </p>
+      <p class="quote-author">
+        SASP Project Team • BISY3008 Information Systems Project
+      </p>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>&copy; <span id="year"></span> SASP – Student & Administration Service Portal.</span>
+    <span>Phase 2 prototype – front-end experience hosted on Vercel.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+</script>
+
+</body>
+</html>

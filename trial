@@ -1,0 +1,25 @@
+<body>
+  <div class="card-wrap shadow-lg">
+    <h1>Congratulations! 🎉</h1>
+    <p>Your registration form was submitted successfully.</p>
+    <p>Our team will review it and get back to you within 24 hours on business days.</p>
+    <a href="index.html" class="btn btn-white mt-2">← Back to Home</a>
+  </div>
+
+  <span class="confetti" style="left:2%;animation-duration:6s;animation-delay:.0s">🎉</span>
+  <span class="confetti" style="left:8%;animation-duration:8s;animation-delay:.6s">✨</span>
+  <span class="confetti" style="left:14%;animation-duration:7s;animation-delay:.2s">🎊</span>
+  <span class="confetti" style="left:20%;animation-duration:5.5s;animation-delay:1s">🎉</span>
+  <span class="confetti" style="left:26%;animation-duration:7.5s;animation-delay:.3s">✨</span>
+  <span class="confetti" style="left:32%;animation-duration:6.8s;animation-delay:.9s">🎊</span>
+  <span class="confetti" style="left:38%;animation-duration:7.2s;animation-delay:.4s">🎉</span>
+  <span class="confetti" style="left:44%;animation-duration:6.1s;animation-delay:1.1s">✨</span>
+  <span class="confetti" style="left:50%;animation-duration:8.2s;animation-delay:.5s">🎊</span>
+  <span class="confetti" style="left:56%;animation-duration:6.4s;animation-delay:.7s">🎉</span>
+  <span class="confetti" style="left:62%;animation-duration:7.6s;animation-delay:.2s">✨</span>
+  <span class="confetti" style="left:68%;animation-duration:6.7s;animation-delay:1.3s">🎊</span>
+  <span class="confetti" style="left:74%;animation-duration:7.1s;animation-delay:.1s">🎉</span>
+  <span class="confetti" style="left:80%;animation-duration:6.3s;animation-delay:.8s">✨</span>
+  <span class="confetti" style="left:86%;animation-duration:7.9s;animation-delay:.4s">🎊</span>
+  <span class="confetti" style="left:92%;animation-duration:6.2s;animation-delay:1.0s">🎉</span>
+</body>

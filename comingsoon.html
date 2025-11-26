@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SASP • Coming Soon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- SASP styles -->
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #020617 100%);
+      color: #e5e7eb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    .card-neo {
+      background: radial-gradient(circle at top left, #1f2937, #020617);
+      border-radius: 28px;
+      border: 1px solid rgba(148,163,184,0.5);
+      box-shadow: 0 24px 80px rgba(15,23,42,0.9);
+      padding: 28px 24px;
+      max-width: 720px;
+      width: 100%;
+    }
+    .badge-phase {
+      border-radius: 999px;
+      padding: 4px 12px;
+      border: 1px solid rgba(94,234,212,0.7);
+      background: rgba(8,47,73,0.7);
+      font-size: 0.75rem;
+      color: #a5f3fc;
+    }
+    .list-feature li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Minimal header -->
+  <header class="py-3 border-bottom border-sasp" style="background:#020617;">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <img src="logo.png" alt="SASP Logo" style="height:40px;border-radius:8px;">
+        <div>
+          <div class="small text-muted mb-0">Student and Administration Service Portal</div>
+          <strong class="small text-light">Future Features / Coming Soon</strong>
+        </div>
+      </div>
+      <div class="btn-group">
+        <a href="home.html" class="btn btn-sm btn-outline-light btn-rounded">Home</a>
+        <a href="index.html" class="btn btn-sm btn-outline-light btn-rounded">Student Portal</a>
+        <a href="forms.html" class="btn btn-sm btn-outline-light btn-rounded d-none d-sm-inline">Forms</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="wrap">
+    <div class="card-neo">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge-phase">SASP • Phase 2 & 3 Roadmap</span>
+        <span class="small text-secondary">This page is a placeholder for upcoming modules.</span>
+      </div>
+
+      <h1 class="h4 mb-2 text-white">This feature is in the next phase of SASP.</h1>
+      <p class="small text-secondary mb-3">
+        The page you tried to open (such as detailed unit outlines or advanced analytics) is planned
+        for a later stage of the Student and Administration Service Portal. The current capstone
+        release focuses on core enrolment, forms and admin workflows.
+      </p>
+
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <div class="p-3 border rounded-20 border-secondary-subtle h-100">
+            <h5 class="mb-1 text-white">Planned for Unit Outlines</h5>
+            <ul class="small text-secondary list-feature mb-0">
+              <li>Dedicated page per unit (e.g., BISY3008, BISY2003, etc.).</li>
+              <li>Learning outcomes, assessment breakdown, weekly topics.</li>
+              <li>Links to forms (extension, special consideration) directly from each unit.</li>
+              <li>Option for admins to update outline text via a backend editor.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="p-3 border rounded-20 border-secondary-subtle h-100">
+            <h5 class="mb-1 text-white">Planned for Analytics & Notifications</h5>
+            <ul class="small text-secondary list-feature mb-0">
+              <li>Request trends: most requested forms, requests per week.</li>
+              <li>Enrolment statistics by unit, course and semester.</li>
+              <li>Announcement system for important campus updates.</li>
+              <li>Student notification centre integrated with SASP dashboard.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-secondary small mb-3">
+        <strong>Why is this page here?</strong><br>
+        As part of the capstone, SASP is designed as a prototype that can grow. This “Coming Soon”
+        page documents the next features instead of leaving broken links, so assessors can see the
+        planned direction of the system.
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="index.html" class="btn btn-primary btn-rounded">Return to Student Portal</a>
+        <a href="forms.html" class="btn btn-outline-light btn-rounded">Go to Forms Hub</a>
+        <a href="home.html" class="btn btn-outline-secondary btn-rounded">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-4 py-3 bg-light border-top">
+    <div class="container small text-center text-muted">
+      © 2025 Student and Administration Service Portal (Demo)
+    </div>
+    <div class="container small text-center text-muted">
+      Made with 💖 by a Dreamer from ColeWorld's - Dreamville
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

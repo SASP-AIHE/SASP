@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SASP • Admin Console</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Your global styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="py-3 mb-3 border-bottom bg-dark text-white">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-3">
+        <img src="logo.png" alt="SASP Logo" style="height:60px;border-radius:8px;">
+        <div>
+          <h1 class="h4 mb-0">Student and Administration Service Portal</h1>
+          <p class="mb-0 small">Admin Console – Internal use only</p>
+        </div>
+      </div>
+      <div class="text-end">
+        <button id="btnBackHome" class="btn btn-outline-light btn-sm">EXIT to Home</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <!-- Access warning if JS disabled -->
+    <noscript>
+      <div class="alert alert-danger">
+        JavaScript must be enabled to use the SASP Admin Console.
+      </div>
+    </noscript>
+
+    <!-- Summary cards -->
+    <section class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Registered Students</h5>
+            <p class="card-text mb-1">Total accounts created in the portal.</p>
+            <p class="display-6 mb-0" id="statUsers">0</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Enrollment Records</h5>
+            <p class="card-text mb-1">Submissions captured from the enrollment form.</p>
+            <p class="display-6 mb-0" id="statEnrolls">0</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Form Requests (Phase 2)</h5>
+            <p class="card-text mb-1">Requests such as absence, special consideration, etc.</p>
+            <p class="display-6 mb-0" id="statRequests">0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registered users table -->
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h4 mb-0">Student Accounts</h2>
+        <button id="btnExportUsers" class="btn btn-sm btn-outline-primary">
+          Export Users as CSV
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle" id="usersTable">
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Student ID</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Semester</th>
+              <th>Created At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Filled by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Enrollment table -->
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2 class="h4 mb-0">Enrollment Submissions</h2>
+        <button id="btnExportEnrolls" class="btn btn-sm btn-outline-success">
+          Export Enrollments as CSV
+        </button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle" id="enrollsTable">
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>Student ID</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Semester</th>
+              <th>Elective</th>
+              <th>Notes</th>
+              <th>Submitted At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Filled by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Phase 2 placeholder – requests analytics -->
+    <section class="mb-4">
+      <h2 class="h4">Requests & Analytics (Phase 2)</h2>
+      <p class="text-muted small mb-2">
+        In Phase 2, this section will show individual request records (absence, special consideration,
+        unit changes, etc.) and basic analytics such as most requested form type and requests per week.
+      </p>
+      <div class="alert alert-info mb-0">
+        This prototype currently reads any data stored under <code>sasp_formRequests</code> in
+        <code>localStorage</code> and shows the total count in the summary above.
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-4 py-3 bg-light border-top">
+    <div class="container small text-center text-muted">
+      © 2025 Student and Administration Service Portal (Demo)
+    </div>
+    <div class="container small text-center text-muted">
+      Made with 💖 by a Dreamer from ColeWorld's - Dreamville
+    </div>
+  </footer>
+
+  <script>
+    // ---- ACCESS CONTROL ------------------------------------------------------
+    (function requireAdminGate() {
+      // We keep the same key so it still works with home.html's adminAccess()
+      const ok = sessionStorage.getItem('sors_admin_ok');
+      if (ok !== '1') {
+        alert('Admin access required. Redirecting to home page.');
+        window.location.href = 'home.html';
+      }
+    })();
+
+    document.getElementById('btnBackHome').addEventListener('click', () => {
+      sessionStorage.removeItem('sors_admin_ok');
+      window.location.href = 'home.html';
+    });
+
+    // ---- DATA LOADERS --------------------------------------------------------
+    function loadUsers() {
+      try { return JSON.parse(localStorage.getItem('sors_users') || '[]'); }
+      catch(e) { return []; }
+    }
+    function loadEnrolls() {
+      try { return JSON.parse(localStorage.getItem('sors_enrollments') || '[]'); }
+      catch(e) { return []; }
+    }
+    function loadRequests() {
+      try { return JSON.parse(localStorage.getItem('sasp_formRequests') || '[]'); }
+      catch(e) { return []; }
+    }
+
+    // ---- TABLE RENDERING -----------------------------------------------------
+    function renderUsersTable(users) {
+      const tbody = document.querySelector('#usersTable tbody');
+      tbody.innerHTML = '';
+      if (!users.length) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 7;
+        td.className = 'text-center text-muted';
+        td.textContent = 'No registered users found.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      users.forEach((u, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${u.fullName || ''}</td>
+          <td>${u.studentId || ''}</td>
+          <td>${u.email || ''}</td>
+          <td>${u.course || ''}</td>
+          <td>${u.semester || ''}</td>
+          <td>${u.createdAt ? new Date(u.createdAt).toLocaleString() : ''}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderEnrollsTable(list) {
+      const tbody = document.querySelector('#enrollsTable tbody');
+      tbody.innerHTML = '';
+      if (!list.length) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 9;
+        td.className = 'text-center text-muted';
+        td.textContent = 'No enrollment submissions found.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      list.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${r.fullName || ''}</td>
+          <td>${r.studentId || ''}</td>
+          <td>${r.email || ''}</td>
+          <td>${r.course || ''}</td>
+          <td>${r.semester || ''}</td>
+          <td>${r.elective || ''}</td>
+          <td>${r.notes || ''}</td>
+          <td>${r.submittedAt ? new Date(r.submittedAt).toLocaleString() : ''}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ---- CSV EXPORT HELPERS --------------------------------------------------
+    function exportToCSV(rows, filename) {
+      if (!rows.length) {
+        alert('No data available to export.');
+        return;
+      }
+      const processRow = row =>
+        row.map(v => {
+          const val = (v === null || v === undefined) ? '' : String(v);
+          if (val.includes(',') || val.includes('"') || val.includes('\n')) {
+            return '"' + val.replace(/"/g, '""') + '"';
+          }
+          return val;
+        }).join(',');
+
+      const csv = rows.map(processRow).join('\n');
+      const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+      const url  = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btnExportUsers').addEventListener('click', () => {
+      const users = loadUsers();
+      const header = ['Full Name','Student ID','Email','Course','Semester','Created At'];
+      const rows = [header];
+      users.forEach(u => {
+        rows.push([
+          u.fullName || '',
+          u.studentId || '',
+          u.email || '',
+          u.course || '',
+          u.semester || '',
+          u.createdAt || ''
+        ]);
+      });
+      exportToCSV(rows, 'sasp_users.csv');
+    });
+
+    document.getElementById('btnExportEnrolls').addEventListener('click', () => {
+      const list = loadEnrolls();
+      const header = ['Full Name','Student ID','Email','Course','Semester','Elective','Notes','Submitted At'];
+      const rows = [header];
+      list.forEach(r => {
+        rows.push([
+          r.fullName || '',
+          r.studentId || '',
+          r.email || '',
+          r.course || '',
+          r.semester || '',
+          r.elective || '',
+          r.notes || '',
+          r.submittedAt || ''
+        ]);
+      });
+      exportToCSV(rows, 'sasp_enrollments.csv');
+    });
+
+    // ---- INITIALISE PAGE -----------------------------------------------------
+    (function initAdmin() {
+      const users    = loadUsers();
+      const enrolls  = loadEnrolls();
+      const requests = loadRequests();
+
+      // Stats
+      document.getElementById('statUsers').textContent    = users.length;
+      document.getElementById('statEnrolls').textContent  = enrolls.length;
+      document.getElementById('statRequests').textContent = requests.length;
+
+      // Tables
+      renderUsersTable(users);
+      renderEnrollsTable(enrolls);
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

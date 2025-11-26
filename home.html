@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SASP • Student & Administration Service Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Optional: your own UI overrides -->
+  <link rel="stylesheet" href="ui.css">
+
+  <style>
+    :root {
+      --sasp-bg: #050816;
+      --sasp-accent: #0d6efd;
+      --sasp-accent-soft: rgba(13, 110, 253, 0.15);
+      --sasp-card: #0b1120;
+      --sasp-text-soft: #9ca3af;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827 0, #020617 50%, #020617 100%);
+      color: #e5e7eb;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Hero layout */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 80px;
+      padding-bottom: 60px;
+    }
+
+    .glass-card {
+      background: linear-gradient(135deg, rgba(15,23,42,0.85), rgba(15,23,42,0.95));
+      border-radius: 24px;
+      border: 1px solid rgba(148,163,184,0.3);
+      box-shadow: 0 25px 80px rgba(15,23,42,0.9);
+      padding: 32px 26px;
+    }
+
+    .logo-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      border: 2px solid rgba(148,163,184,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #1f2937, #020617);
+      box-shadow: 0 0 40px rgba(37,99,235,0.6);
+      margin: 0 auto 16px auto;
+    }
+
+    .logo-circle img {
+      max-width: 72px;
+      border-radius: 18px;
+    }
+
+    .brand-title {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 1rem;
+      color: #9ca3af;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3vw, 2.6rem);
+      font-weight: 700;
+      margin-bottom: .25rem;
+    }
+
+    .hero-sub {
+      font-size: .95rem;
+      color: var(--sasp-text-soft);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.78rem;
+      color: var(--sasp-text-soft);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      padding: 8px 18px;
+      font-size: .9rem;
+      color: #e5e7eb;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(148,163,184,0.15);
+      color: #fff;
+    }
+
+    /* Top floating menu */
+    .top-menu {
+      position: fixed;
+      inset: 0;
+      height: 64px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .top-menu-inner {
+      pointer-events: auto;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--sasp-text-soft);
+    }
+
+    .scroll-indicator .dot {
+      width: 6px;
+      height: 6px;
+      margin: 6px auto 0 auto;
+      border-radius: 999px;
+      background: #e5e7eb;
+      animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-heading {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--sasp-text-soft);
+      max-width: 560px;
+    }
+
+    .card-feature {
+      background: var(--sasp-card);
+      border-radius: 20px;
+      border: 1px solid rgba(148,163,184,0.3);
+      padding: 20px 18px;
+      height: 100%;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+
+    .card-feature:hover {
+      transform: translateY(-4px);
+      border-color: var(--sasp-accent);
+      box-shadow: 0 20px 50px rgba(15,23,42,0.8);
+    }
+
+    .badge-soft {
+      background: rgba(37,99,235,0.18);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: .75rem;
+      border: 1px solid rgba(96,165,250,0.6);
+      color: #bfdbfe;
+    }
+
+    /* Quotes */
+    .quotes-section {
+      background: radial-gradient(circle at top, #111827 0, #020617 50%, #020617 100%);
+      border-radius: 32px;
+      border: 1px solid rgba(148,163,184,0.5);
+      padding: 32px 24px;
+    }
+
+    .quote-main {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .quote-author {
+      font-size: 0.85rem;
+      color: var(--sasp-text-soft);
+    }
+
+    /* Admin area */
+    .admin-card {
+      background: #020617;
+      border-radius: 24px;
+      border: 1px dashed rgba(248,250,252,0.4);
+      padding: 24px 22px;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: #020617;
+      border-top: 1px solid #111827;
+      color: var(--sasp-text-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP FLOATING MENU (menu button top right) -->
+  <div class="top-menu">
+    <div class="container d-flex justify-content-end top-menu-inner">
+      <div class="dropdown ms-auto">
+        <button class="btn btn-sm btn-ghost dropdown-toggle" type="button" data-bs-toggle="dropdown">
+          Menu
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark shadow">
+          <li class="dropdown-header small text-muted">Navigate SASP</li>
+          <li>
+            <a class="dropdown-item" href="#about">
+              <strong>About SASP</strong><br>
+              <small class="text-muted">What this portal is for</small>
+            </a>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <a class="dropdown-item" href="index.html">
+              <strong>Student Portal</strong><br>
+              <small class="text-muted">Enrolment & unit info</small>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="forms.html">
+              <strong>Forms Hub</strong><br>
+              <small class="text-muted">Absence, extension, special consideration…</small>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="login.html">
+              <strong>Login</strong><br>
+              <small class="text-muted">Existing students sign in</small>
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item" href="registration.html">
+              <strong>Register</strong><br>
+              <small class="text-muted">Create a student account</small>
+            </a>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <a class="dropdown-item" href="#admin">
+              <strong>Admin Access</strong><br>
+              <small class="text-muted">Staff-only console</small>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-7 col-lg-8">
+          <div class="glass-card text-center">
+            <div class="logo-circle">
+              <img src="logo.png" alt="SASP Logo">
+            </div>
+            <div class="brand-title mb-2">Student and Administration Service Portal</div>
+            <h1 class="hero-title">A single space where students and campus stay in sync.</h1>
+            <p class="hero-sub mb-3">
+              SASP connects enrolment, forms, unit information and communication into one
+              streamlined, browser-based portal for both students and administrators.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+              <span class="pill">
+                <span class="pill-dot"></span>
+                Live academic prototype • Phase 2
+              </span>
+              <span class="pill">
+                Built for AIH-style workflows
+              </span>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+              <a href="index.html" class="btn btn-primary btn-sm rounded-pill px-3">
+                Open Student Portal
+              </a>
+              <a href="forms.html" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                Go to Forms Hub
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        Scroll to explore SASP
+        <div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SASP -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-start g-4">
+        <div class="col-lg-6">
+          <h2 class="section-heading">What is SASP?</h2>
+          <p class="section-sub">
+            SASP (Student and Administration Service Portal) started as a simple online enrolment
+            prototype and evolved into a broader bridge between students and the campus.
+          </p>
+          <p class="mb-2 small text-secondary">
+            Instead of separate emails, paper forms and random links, SASP brings everything into
+            one place:
+          </p>
+          <ul class="small text-secondary mb-3">
+            <li>Submit and track requests (absence, extensions, special consideration, ID cards, and more).</li>
+            <li>Capture enrolment data in a structured, database-ready format.</li>
+            <li>Give administrators a clearer overview and analytics in a single console.</li>
+          </ul>
+          <p class="small text-secondary mb-0">
+            The current version runs fully in the browser using local storage,
+            with a matching SQL schema ready for a real backend migration in a future phase.
+          </p>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card-feature">
+                <span class="badge-soft mb-2">Students</span>
+                <h5 class="mb-1">One portal, many tasks</h5>
+                <p class="small text-secondary mb-3">
+                  Enrol, request support, and keep track of every interaction you have
+                  with the administration team.
+                </p>
+                <a href="login.html" class="btn btn-sm btn-primary rounded-pill">Login</a>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card-feature">
+                <span class="badge-soft mb-2">Administration</span>
+                <h5 class="mb-1">Cleaner workflows</h5>
+                <p class="small text-secondary mb-3">
+                  View student records, enrolments and requests in structured tables and
+                  export them for reporting.
+                </p>
+                <a href="#admin" class="btn btn-sm btn-outline-light rounded-pill">Admin Console</a>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="card-feature">
+                <span class="badge-soft mb-2">Capstone Ready</span>
+                <h5 class="mb-1">From concept to deliverable</h5>
+                <p class="small text-secondary mb-2">
+                  Designed as a live capstone project: HTML/CSS/JS in the browser now, with
+                  SRS, SDD and SQL schema that describe the next phase of evolution.
+                </p>
+                <p class="small text-secondary mb-0">
+                  SASP demonstrates how a front-end prototype can grow into a production-ready
+                  system over multiple iterations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES (PORTAL / FORMS / SUPPORT) -->
+  <section id="features">
+    <div class="container">
+      <h2 class="section-heading mb-1">What you can do in SASP</h2>
+      <p class="section-sub mb-4">
+        The portal is split into simple paths so students never get lost:
+        enrolment, forms and support.
+      </p>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card-feature">
+            <span class="badge-soft mb-2">Start here</span>
+            <h5 class="mb-1">Student Portal</h5>
+            <p class="small text-secondary mb-3">
+              Enrol in your course, confirm your semester and write notes for the admin team
+              in one structured form.
+            </p>
+            <a href="index.html" class="btn btn-sm btn-primary rounded-pill">Open Portal</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-feature">
+            <span class="badge-soft mb-2">Requests</span>
+            <h5 class="mb-1">Forms Hub</h5>
+            <p class="small text-secondary mb-3">
+              Submit absence, special consideration, unit add/withdraw, assessment extension,
+              feedback and ID card requests – then track their status.
+            </p>
+            <a href="forms.html" class="btn btn-sm btn-outline-light rounded-pill">Go to Forms</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-feature">
+            <span class="badge-soft mb-2">Support</span>
+            <h5 class="mb-1">Stay connected</h5>
+            <p class="small text-secondary mb-3">
+              Use SASP as your starting point for announcements, unit outlines and support
+              contacts as the system grows across phases.
+            </p>
+            <a href="comingsoon.html" class="btn btn-sm btn-outline-secondary rounded-pill">Future Features</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTES SECTION -->
+  <section id="quotes">
+    <div class="container">
+      <div class="quotes-section">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-7">
+            <p class="text-uppercase small text-secondary mb-1">SASP mindset</p>
+            <div id="quoteMain" class="quote-main mb-2">
+              “Study hard in silence, let SASP track the rest.”
+            </div>
+            <div id="quoteAuthor" class="quote-author">
+              — SASP Prototype, Phase 2
+            </div>
+          </div>
+          <div class="col-md-5">
+            <ul class="small text-secondary mb-0">
+              <li>Built to mimic how a real student portal should feel.</li>
+              <li>Designed with real workflows in mind: enrol → forms → admin.</li>
+              <li>Backed by SRS, SDD and SQL scripts, not just UI screens.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN SECTION -->
+  <section id="admin">
+    <div class="container">
+      <div class="admin-card">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-8">
+            <h2 class="section-heading mb-1">Administration Console</h2>
+            <p class="section-sub mb-2">
+              A protected area for authorised staff to view student records, enrolments and
+              form requests – with export options for reporting.
+            </p>
+            <p class="small text-secondary mb-1">
+              Access requires a one-time admin code which sets an in-session flag before
+              loading the console.
+            </p>
+            <p class="small text-secondary mb-0">
+              This design keeps the prototype simple (no full backend authentication) while
+              still demonstrating the concept of privileged access.
+            </p>
+          </div>
+          <div class="col-md-4 text-md-end text-start">
+            <button class="btn btn-outline-light btn-sm rounded-pill mb-2" onclick="adminAccess()">
+              Enter Admin Code
+            </button>
+            <p class="small text-secondary mb-0">
+              Staff only. Students should use the Student Portal and Forms Hub.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-3">
+    <div class="container small text-center">
+      © 2025 Student and Administration Service Portal (Demo)
+    </div>
+    <div class="container small text-center">
+      Made with 💖 by a Dreamer from ColeWorld's - Dreamville
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Admin access logic (reusing same session key & code)
+    function adminAccess() {
+      const code = (prompt("Enter admin access code:") || "").trim();
+      if (code === "610326") {
+        sessionStorage.setItem("sors_admin_ok", "1");
+        location.href = "admin.html";
+      } else if (code !== "") {
+        alert("Invalid code.");
+      }
+    }
+
+    // Rotating quotes
+    const saspQuotes = [
+      {
+        main: "“Study hard in silence, let success and SASP make the noise.”",
+        author: "— SASP, Student Workflow"
+      },
+      {
+        main: "“If it isn’t written down, it isn’t real – SASP writes it down for you.”",
+        author: "— Prototype Philosophy"
+      },
+      {
+        main: "“One portal. One login. One place to see your academic story.”",
+        author: "— SASP Vision"
+      },
+      {
+        main: "“Forms, enrolments, requests – instead of chaos, one clean interface.”",
+        author: "— Capstone Design Notes"
+      }
+    ];
+
+    let qi = 0;
+    const qMain = document.getElementById("quoteMain");
+    const qAuthor = document.getElementById("quoteAuthor");
+
+    setInterval(() => {
+      qi = (qi + 1) % saspQuotes.length;
+      qMain.textContent = saspQuotes[qi].main;
+      qAuthor.textContent = saspQuotes[qi].author;
+    }, 4000);
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

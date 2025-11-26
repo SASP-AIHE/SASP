@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SASP • Login</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" style="gap:12px;width:100%;max-width:1100px">
+      <img src="logo.png" alt="SASP Logo">
+      <div class="brand-text">
+        <h1>SASP Login</h1>
+        <p>Use your campus Email and Student ID</p>
+      </div>
+      <div style="margin-left:auto;">
+        <a href="home.html" class="btn btn-outline">🏠 Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid-2">
+    <section class="hero">
+      <div class="quote">
+        <div class="q1" id="q1">“Study hard in silence,”</div>
+        <div class="q2" id="q2">let success make the noise.</div>
+        <div class="q3" id="q3">— SASP</div>
+      </div>
+    </section>
+
+    <section class="center-flex">
+      <form class="form-card" id="loginForm">
+        <h2>Welcome Back</h2>
+        <div class="mini-quote" id="miniQ">“Learn. Build. Repeat.”</div>
+        <label>Email (UID)</label>
+        <input name="email" type="email" placeholder="name@student.edu" required>
+        <label>Student ID (Password)</label>
+        <input name="studentId" type="password" placeholder="••••••" required>
+        <div class="actions">
+          <button class="btn btn-dark" type="submit">Login</button>
+          <a class="btn btn-outline" href="registration.html">Register</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="mt-4 py-3 bg-light border-top foot" style="background:#f8f9fa;border-top:1px solid #e5e7eb;">
+    <div class="container small text-center text-muted">
+      © 2025 Student and Administration Service Portal (Demo)
+    </div>
+    <div class="container small text-center text-muted">
+      Made with 💖 by a Dreamer from ColeWorld's - Dreamville
+    </div>
+  </footer>
+
+  <script>
+    const quotes = [
+      ["“Study hard in silence,”","let success make the noise.","— SASP"],
+      ["“Education is the passport,”","to your future.","— SASP"],
+      ["“Small steps daily,”","become giant academic leaps.","— SASP"],
+      ["“Learn. Build. Repeat.”","Your future is compounding.","— SASP"]
+    ];
+    let i=0; setInterval(()=>{
+      i=(i+1)%quotes.length;
+      q1.textContent = quotes[i][0];
+      q2.textContent = quotes[i][1];
+      q3.textContent = quotes[i][2];
+    }, 3500);
+
+    function loadUsers(){ return JSON.parse(localStorage.getItem('sors_users')||'[]'); }
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+      const email = fd.get('email').trim().toLowerCase();
+      const studentId = fd.get('studentId').trim();
+      const user = loadUsers().find(u=>u.email===email && u.studentId===studentId);
+      if(!user){ alert('Invalid email or student ID.'); return; }
+      localStorage.setItem('sors_current_user', JSON.stringify({email, studentId, fullName:user.fullName}));
+      location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

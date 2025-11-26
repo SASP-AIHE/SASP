@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASP • Student Registration</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                SASP Portal
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a href="home.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="registration.html" class="nav-link active">Register</a></li>
+                    <li class="nav-item"><a href="login.html" class="nav-link">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+
+                        <h2 class="text-center mb-4 fw-bold text-primary">Student Registration</h2>
+                        <p class="text-center text-muted mb-3">
+                            Please fill in your details to register in the SASP system.
+                        </p>
+
+                        <!-- Registration Form -->
+                        <form method="POST" action="register.php" novalidate>
+
+                            <!-- Student ID -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Student ID</label>
+                                <input type="text" name="studentId" class="form-control" required>
+                            </div>
+
+                            <!-- Full Name -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Full Name</label>
+                                <input type="text" name="fullName" class="form-control" required>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Email</label>
+                                <input type="email" name="email" class="form-control" required>
+                            </div>
+
+                            <!-- Course -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Course</label>
+                                <input type="text" name="course" class="form-control" required>
+                            </div>
+
+                            <!-- Semester -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Semester</label>
+                                <input type="text" name="semester" class="form-control" required>
+                            </div>
+
+                            <!-- Elective Preference -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Elective Preference (optional)</label>
+                                <input type="text" name="elective" class="form-control">
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                                Submit Registration
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 bg-white border-top mt-5">
+        <p class="text-muted mb-1">
+            "Education is the passport to the future."
+        </p>
+        <p class="small text-secondary mb-0">
+            © 2025 SASP — Student & Administration Service Portal
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
